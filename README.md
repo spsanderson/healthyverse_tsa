@@ -1,6 +1,6 @@
 # Time Series Analysis, Modeling and Forecasting of the Healthyverse Packages
 Steven P. Sanderson II, MPH - Date:
-2026-12-14
+2026-12-21
 
 # Introduction
 
@@ -23,7 +23,7 @@ downloads of all of my packages:
 glimpse(downloads_tbl)
 ```
 
-    Rows: 201,482
+    Rows: 203,679
     Columns: 11
     $ date      <date> 2020-11-23, 2020-11-23, 2020-11-23, 2020-11-23, 2020-11-23,…
     $ time      <Period> 15H 36M 55S, 11H 26M 39S, 23H 34M 44S, 18H 39M 32S, 9H 0M…
@@ -37,9 +37,9 @@ glimpse(downloads_tbl)
     $ country   <chr> "US", "US", "US", "GB", "US", "US", "DE", "HK", "JP", "US", …
     $ ip_id     <int> 2069, 2804, 78827, 27595, 90474, 90474, 42435, 74, 7655, 638…
 
-The last day in the data set is 2026-12-12 23:46:42, the file was
+The last day in the data set is 2026-12-19 23:46:27, the file was
 birthed on: 2025-10-31 10:47:59.603742, and at report knit time is
-9776.98 hours old. Happy analyzing!
+9944.97 hours old. Happy analyzing!
 
 Now that we have our data lets take a look at it using the `skimr`
 package.
@@ -51,7 +51,7 @@ skim(downloads_tbl)
 |                                                  |               |
 |:-------------------------------------------------|:--------------|
 | Name                                             | downloads_tbl |
-| Number of rows                                   | 201482        |
+| Number of rows                                   | 203679        |
 | Number of columns                                | 11            |
 | \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_   |               |
 | Column type frequency:                           |               |
@@ -69,37 +69,37 @@ Data summary
 
 | skim_variable | n_missing | complete_rate | min | max | empty | n_unique | whitespace |
 |:--------------|----------:|--------------:|----:|----:|------:|---------:|-----------:|
-| r_version     |    153503 |          0.24 |   1 |  17 |     0 |       56 |          0 |
-| r_arch        |    153503 |          0.24 |   1 |   7 |     0 |        8 |          0 |
-| r_os          |    153503 |          0.24 |   6 |  33 |     0 |       43 |          0 |
+| r_version     |    155629 |          0.24 |   1 |  17 |     0 |       56 |          0 |
+| r_arch        |    155629 |          0.24 |   1 |   7 |     0 |        8 |          0 |
+| r_os          |    155629 |          0.24 |   6 |  33 |     0 |       44 |          0 |
 | package       |         0 |          1.00 |   7 |  13 |     0 |        8 |          0 |
 | version       |         0 |          1.00 |   5 |  17 |     0 |       63 |          0 |
-| country       |     19119 |          0.91 |   2 |   2 |     0 |      174 |          0 |
+| country       |     19158 |          0.91 |   2 |   2 |     0 |      174 |          0 |
 
 **Variable type: Date**
 
 | skim_variable | n_missing | complete_rate | min | max | median | n_unique |
 |:---|---:|---:|:---|:---|:---|---:|
-| date | 0 | 1 | 2020-11-23 | 2026-12-12 | 2024-05-09 | 2204 |
+| date | 0 | 1 | 2020-11-23 | 2026-12-19 | 2024-05-21 | 2211 |
 
 **Variable type: numeric**
 
 | skim_variable | n_missing | complete_rate | mean | sd | p0 | p25 | p50 | p75 | p100 | hist |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---|
-| size | 0 | 1 | 1184310.55 | 1483615.37 | 355 | 51042 | 394905 | 2369578 | 5677952 | ▇▁▂▁▁ |
-| ip_id | 0 | 1 | 14898.31 | 31612.27 | 1 | 187 | 2938 | 13681 | 429286 | ▇▁▁▁▁ |
+| size | 0 | 1 | 1187436.2 | 1484257.10 | 355 | 53916 | 395181 | 2369582 | 5677952 | ▇▁▂▁▁ |
+| ip_id | 0 | 1 | 15533.8 | 32414.62 | 1 | 190 | 2997 | 14126 | 429286 | ▇▁▁▁▁ |
 
 **Variable type: POSIXct**
 
 | skim_variable | n_missing | complete_rate | min | max | median | n_unique |
 |:---|---:|---:|:---|:---|:---|---:|
-| date_time | 0 | 1 | 2020-11-23 09:00:41 | 2026-12-12 23:46:42 | 2024-05-09 07:42:31 | 133765 |
+| date_time | 0 | 1 | 2020-11-23 09:00:41 | 2026-12-19 23:46:27 | 2024-05-21 15:06:40 | 134703 |
 
 **Variable type: Timespan**
 
-| skim_variable | n_missing | complete_rate | min | max | median | n_unique |
-|:--------------|----------:|--------------:|----:|----:|-------:|---------:|
-| time          |         0 |             1 |   0 |  59 |   11.5 |       60 |
+| skim_variable | n_missing | complete_rate | min | max |      median | n_unique |
+|:--------------|----------:|--------------:|----:|----:|------------:|---------:|
+| time          |         0 |             1 |   0 |  59 | 12H 21M 15S |       60 |
 
 We can see that the following columns are missing a lot of data and for
 us are most likely not useful anyways, so we will drop them
@@ -294,64 +294,64 @@ weeks or 28 days for each package. First lets get our base data.
 
     Residuals:
         Min      1Q  Median      3Q     Max 
-    -146.38  -38.65  -11.88   28.24  827.35 
+    -145.63  -39.33  -12.34   27.05 1131.09 
 
     Coefficients:
                                                          Estimate Std. Error
-    (Intercept)                                        -1.588e+02  4.478e+01
-    date                                                1.005e-02  2.359e-03
-    lag(value, 1)                                       1.033e-01  2.124e-02
-    lag(value, 7)                                       7.801e-02  2.196e-02
-    lag(value, 14)                                      7.046e-02  2.179e-02
-    lag(value, 21)                                      8.147e-02  2.182e-02
-    lag(value, 28)                                      7.973e-02  2.181e-02
-    lag(value, 35)                                      4.755e-02  2.183e-02
-    lag(value, 42)                                      5.979e-02  2.194e-02
-    lag(value, 49)                                      6.316e-02  2.187e-02
-    month(date, label = TRUE).L                        -5.468e+00  4.614e+00
-    month(date, label = TRUE).Q                         4.296e+00  4.549e+00
-    month(date, label = TRUE).C                        -1.426e+01  4.583e+00
-    month(date, label = TRUE)^4                        -1.093e+01  4.585e+00
-    month(date, label = TRUE)^5                        -7.084e+00  4.544e+00
-    month(date, label = TRUE)^6                        -1.182e+00  4.544e+00
-    month(date, label = TRUE)^7                        -3.346e+00  4.493e+00
-    month(date, label = TRUE)^8                        -5.099e+00  4.469e+00
-    month(date, label = TRUE)^9                        -9.839e-01  4.475e+00
-    month(date, label = TRUE)^10                       -6.165e-01  4.475e+00
-    month(date, label = TRUE)^11                       -6.592e-01  4.472e+00
-    fourier_vec(date, type = "sin", K = 1, period = 7) -1.031e+01  2.007e+00
-    fourier_vec(date, type = "cos", K = 1, period = 7)  7.049e+00  2.059e+00
+    (Intercept)                                        -1.803e+02  4.818e+01
+    date                                                1.110e-02  2.537e-03
+    lag(value, 1)                                       1.058e-01  2.122e-02
+    lag(value, 7)                                       8.234e-02  2.348e-02
+    lag(value, 14)                                      7.274e-02  2.351e-02
+    lag(value, 21)                                      7.620e-02  2.352e-02
+    lag(value, 28)                                      9.018e-02  2.348e-02
+    lag(value, 35)                                      4.807e-02  2.354e-02
+    lag(value, 42)                                      7.017e-02  2.361e-02
+    lag(value, 49)                                      5.269e-02  2.359e-02
+    month(date, label = TRUE).L                        -2.889e+00  4.966e+00
+    month(date, label = TRUE).Q                         7.620e+00  4.886e+00
+    month(date, label = TRUE).C                        -1.119e+01  4.924e+00
+    month(date, label = TRUE)^4                        -8.157e+00  4.925e+00
+    month(date, label = TRUE)^5                        -5.176e+00  4.893e+00
+    month(date, label = TRUE)^6                         2.583e-02  4.900e+00
+    month(date, label = TRUE)^7                        -2.762e+00  4.847e+00
+    month(date, label = TRUE)^8                        -4.821e+00  4.822e+00
+    month(date, label = TRUE)^9                        -8.020e-01  4.829e+00
+    month(date, label = TRUE)^10                       -5.568e-01  4.829e+00
+    month(date, label = TRUE)^11                       -5.770e-01  4.826e+00
+    fourier_vec(date, type = "sin", K = 1, period = 7) -9.594e+00  2.161e+00
+    fourier_vec(date, type = "cos", K = 1, period = 7)  5.859e+00  2.199e+00
                                                        t value Pr(>|t|)    
-    (Intercept)                                         -3.547 0.000398 ***
-    date                                                 4.261 2.13e-05 ***
-    lag(value, 1)                                        4.867 1.22e-06 ***
-    lag(value, 7)                                        3.551 0.000391 ***
-    lag(value, 14)                                       3.233 0.001242 ** 
-    lag(value, 21)                                       3.733 0.000194 ***
-    lag(value, 28)                                       3.655 0.000263 ***
-    lag(value, 35)                                       2.178 0.029520 *  
-    lag(value, 42)                                       2.724 0.006494 ** 
-    lag(value, 49)                                       2.887 0.003923 ** 
-    month(date, label = TRUE).L                         -1.185 0.236174    
-    month(date, label = TRUE).Q                          0.945 0.345003    
-    month(date, label = TRUE).C                         -3.111 0.001888 ** 
-    month(date, label = TRUE)^4                         -2.384 0.017235 *  
-    month(date, label = TRUE)^5                         -1.559 0.119151    
-    month(date, label = TRUE)^6                         -0.260 0.794722    
-    month(date, label = TRUE)^7                         -0.745 0.456490    
-    month(date, label = TRUE)^8                         -1.141 0.253977    
-    month(date, label = TRUE)^9                         -0.220 0.825990    
-    month(date, label = TRUE)^10                        -0.138 0.890438    
-    month(date, label = TRUE)^11                        -0.147 0.882837    
-    fourier_vec(date, type = "sin", K = 1, period = 7)  -5.136 3.06e-07 ***
-    fourier_vec(date, type = "cos", K = 1, period = 7)   3.424 0.000630 ***
+    (Intercept)                                         -3.743 0.000187 ***
+    date                                                 4.376 1.27e-05 ***
+    lag(value, 1)                                        4.988 6.59e-07 ***
+    lag(value, 7)                                        3.506 0.000464 ***
+    lag(value, 14)                                       3.094 0.002001 ** 
+    lag(value, 21)                                       3.239 0.001216 ** 
+    lag(value, 28)                                       3.840 0.000126 ***
+    lag(value, 35)                                       2.042 0.041280 *  
+    lag(value, 42)                                       2.972 0.002988 ** 
+    lag(value, 49)                                       2.234 0.025583 *  
+    month(date, label = TRUE).L                         -0.582 0.560729    
+    month(date, label = TRUE).Q                          1.559 0.119033    
+    month(date, label = TRUE).C                         -2.273 0.023109 *  
+    month(date, label = TRUE)^4                         -1.656 0.097796 .  
+    month(date, label = TRUE)^5                         -1.058 0.290234    
+    month(date, label = TRUE)^6                          0.005 0.995793    
+    month(date, label = TRUE)^7                         -0.570 0.568824    
+    month(date, label = TRUE)^8                         -1.000 0.317480    
+    month(date, label = TRUE)^9                         -0.166 0.868112    
+    month(date, label = TRUE)^10                        -0.115 0.908226    
+    month(date, label = TRUE)^11                        -0.120 0.904851    
+    fourier_vec(date, type = "sin", K = 1, period = 7)  -4.439 9.49e-06 ***
+    fourier_vec(date, type = "cos", K = 1, period = 7)   2.665 0.007766 ** 
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-    Residual standard error: 60.26 on 2132 degrees of freedom
+    Residual standard error: 65.03 on 2139 degrees of freedom
       (49 observations deleted due to missingness)
-    Multiple R-squared:  0.2036,    Adjusted R-squared:  0.1954 
-    F-statistic: 24.78 on 22 and 2132 DF,  p-value: < 2.2e-16
+    Multiple R-squared:  0.1842,    Adjusted R-squared:  0.1758 
+    F-statistic: 21.96 on 22 and 2139 DF,  p-value: < 2.2e-16
 
 ![](man/figures/README-base_data_frame-1.png)
 
@@ -417,110 +417,110 @@ data_list |>
     Package: healthyR
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 14 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 8.41327435405542"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 14 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 8.41327435405542"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 58.1030753221122"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 17 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 58.1030753221122"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 14 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 8.12670063519599"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 14 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 8.12670063519599"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 26.6434213506575"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 17 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 26.6434213506575"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 14 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 7.66913836092356"
-    [1] "BEST method = 'both' PATH MEMBER = c( 14 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 7.66913836092356"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 47.2166797272444"
+    [1] "BEST method = 'both' PATH MEMBER = c( 17 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 47.2166797272444"
 
 ![](man/figures/README-nns_forecasting-1.png)
 
     Package: healthyR.ai
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 25.1301540827495"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 13 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 25.1301540827495"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 79.0073942715047"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 17 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 79.0073942715047"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 8.36350171029533"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 13 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 8.36350171029533"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 31.8198304472815"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 17 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 31.8198304472815"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 17.8297971455337"
-    [1] "BEST method = 'both' PATH MEMBER = c( 13 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 17.8297971455337"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 64.6997447928306"
+    [1] "BEST method = 'both' PATH MEMBER = c( 17 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 64.6997447928306"
 
 ![](man/figures/README-nns_forecasting-2.png)
 
     Package: healthyR.data
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 5 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 21.5340440746714"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 5 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 21.5340440746714"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 18.0373680290697"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 19 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 18.0373680290697"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 5 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 6.03514477932952"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 5 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 6.03514477932952"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 6.40567281967507"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 19 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 6.40567281967507"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 5 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 16.1470479236919"
-    [1] "BEST method = 'both' PATH MEMBER = c( 5 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 16.1470479236919"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 12.7171264547048"
+    [1] "BEST method = 'both' PATH MEMBER = c( 19 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 12.7171264547048"
 
 ![](man/figures/README-nns_forecasting-3.png)
 
     Package: healthyR.ts
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 12 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 15.3868881522008"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 12 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 15.3868881522008"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 100.344340399545"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 17 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 100.344340399545"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 12 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 5.41053046117853"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 12 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 5.41053046117853"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 36.3674325956804"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 17 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 36.3674325956804"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 12 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 9.0058190004608"
-    [1] "BEST method = 'both' PATH MEMBER = c( 12 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 9.0058190004608"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 17 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 73.3776721510413"
+    [1] "BEST method = 'both' PATH MEMBER = c( 17 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 73.3776721510413"
 
 ![](man/figures/README-nns_forecasting-4.png)
 
     Package: healthyverse
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 19 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 29.9176499875354"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 19 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 29.9176499875354"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 24 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 57.8070512401137"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 24 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 57.8070512401137"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 19 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 6.63476233102902"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 19 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 6.63476233102902"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 24 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 15.4096567560796"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 24 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 15.4096567560796"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 19 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 17.7603963131733"
-    [1] "BEST method = 'both' PATH MEMBER = c( 19 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 17.7603963131733"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 24 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 31.6996290299406"
+    [1] "BEST method = 'both' PATH MEMBER = c( 24 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 31.6996290299406"
 
 ![](man/figures/README-nns_forecasting-5.png)
 
@@ -528,21 +528,21 @@ data_list |>
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 13.0847362368232"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 21.9990080716943"
     [1] "BEST method = 'lin' PATH MEMBER = c( 13 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 13.0847362368232"
+    [1] "BEST lin OBJECTIVE FUNCTION = 21.9990080716943"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 6.95216733549778"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 20.0071041258116"
     [1] "BEST method = 'nonlin' PATH MEMBER = c( 13 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 6.95216733549778"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 20.0071041258116"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 13 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 5.34794837195053"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 26.0819044056795"
     [1] "BEST method = 'both' PATH MEMBER = c( 13 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 5.34794837195053"
+    [1] "BEST both OBJECTIVE FUNCTION = 26.0819044056795"
 
 ![](man/figures/README-nns_forecasting-6.png)
 
@@ -550,43 +550,43 @@ data_list |>
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 9 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 16.915206526554"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 29.879463160449"
     [1] "BEST method = 'lin' PATH MEMBER = c( 9 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 16.915206526554"
+    [1] "BEST lin OBJECTIVE FUNCTION = 29.879463160449"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 9 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 10.5460036283125"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 19.3565857128314"
     [1] "BEST method = 'nonlin' PATH MEMBER = c( 9 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 10.5460036283125"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 19.3565857128314"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
     [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 9 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 11.5115122896307"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 30.3914570338052"
     [1] "BEST method = 'both' PATH MEMBER = c( 9 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 11.5115122896307"
+    [1] "BEST both OBJECTIVE FUNCTION = 30.3914570338052"
 
 ![](man/figures/README-nns_forecasting-7.png)
 
     Package: TidyDensity
     [1] "CURRNET METHOD: lin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 2 ) ...)"
-    [1] "CURRENT lin OBJECTIVE FUNCTION = 30.7101010436776"
-    [1] "BEST method = 'lin' PATH MEMBER = c( 2 )"
-    [1] "BEST lin OBJECTIVE FUNCTION = 30.7101010436776"
+    [1] "NNS.ARMA(... method =  'lin' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT lin OBJECTIVE FUNCTION = 61.1903877693623"
+    [1] "BEST method = 'lin' PATH MEMBER = c( 19 )"
+    [1] "BEST lin OBJECTIVE FUNCTION = 61.1903877693623"
     [1] "CURRNET METHOD: nonlin"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 2 ) ...)"
-    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 24.0863757231063"
-    [1] "BEST method = 'nonlin' PATH MEMBER = c( 2 )"
-    [1] "BEST nonlin OBJECTIVE FUNCTION = 24.0863757231063"
+    [1] "NNS.ARMA(... method =  'nonlin' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT nonlin OBJECTIVE FUNCTION = 30.3688552126644"
+    [1] "BEST method = 'nonlin' PATH MEMBER = c( 19 )"
+    [1] "BEST nonlin OBJECTIVE FUNCTION = 30.3688552126644"
     [1] "CURRNET METHOD: both"
     [1] "COPY LATEST PARAMETERS DIRECTLY FOR NNS.ARMA() IF ERROR:"
-    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 2 ) ...)"
-    [1] "CURRENT both OBJECTIVE FUNCTION = 28.1263515943294"
-    [1] "BEST method = 'both' PATH MEMBER = c( 2 )"
-    [1] "BEST both OBJECTIVE FUNCTION = 28.1263515943294"
+    [1] "NNS.ARMA(... method =  'both' , seasonal.factor =  c( 19 ) ...)"
+    [1] "CURRENT both OBJECTIVE FUNCTION = 51.2168155283854"
+    [1] "BEST method = 'both' PATH MEMBER = c( 19 )"
+    [1] "BEST both OBJECTIVE FUNCTION = 51.2168155283854"
 
 ![](man/figures/README-nns_forecasting-8.png)
 
@@ -701,14 +701,14 @@ nested_data_tbl
     # A tibble: 8 × 4
       package       .actual_data          .future_data       .splits          
       <fct>         <list>                <list>             <list>           
-    1 healthyR.data <tibble [2,192 × 50]> <tibble [28 × 50]> <split [2164|28]>
-    2 healthyR      <tibble [2,186 × 50]> <tibble [28 × 50]> <split [2158|28]>
-    3 healthyR.ts   <tibble [2,122 × 50]> <tibble [28 × 50]> <split [2094|28]>
-    4 healthyverse  <tibble [1,988 × 50]> <tibble [28 × 50]> <split [1960|28]>
-    5 healthyR.ai   <tibble [1,927 × 50]> <tibble [28 × 50]> <split [1899|28]>
-    6 TidyDensity   <tibble [1,780 × 50]> <tibble [28 × 50]> <split [1752|28]>
-    7 tidyAML       <tibble [1,383 × 50]> <tibble [28 × 50]> <split [1355|28]>
-    8 RandomWalker  <tibble [807 × 50]>   <tibble [28 × 50]> <split [779|28]> 
+    1 healthyR.data <tibble [2,199 × 50]> <tibble [28 × 50]> <split [2171|28]>
+    2 healthyR      <tibble [2,193 × 50]> <tibble [28 × 50]> <split [2165|28]>
+    3 healthyR.ts   <tibble [2,129 × 50]> <tibble [28 × 50]> <split [2101|28]>
+    4 healthyverse  <tibble [1,995 × 50]> <tibble [28 × 50]> <split [1967|28]>
+    5 healthyR.ai   <tibble [1,934 × 50]> <tibble [28 × 50]> <split [1906|28]>
+    6 TidyDensity   <tibble [1,787 × 50]> <tibble [28 × 50]> <split [1759|28]>
+    7 tidyAML       <tibble [1,390 × 50]> <tibble [28 × 50]> <split [1362|28]>
+    8 RandomWalker  <tibble [814 × 50]>   <tibble [28 × 50]> <split [786|28]> 
 
 Now it is time to make some recipes and models using the modeltime
 workflow.
@@ -809,38 +809,38 @@ nested_modeltime_tbl %>%
 
 | package | .model_id | .model_desc | .type | mae | mape | mase | smape | rmse | rsq |
 |:---|---:|:---|:---|---:|---:|---:|---:|---:|---:|
-| healthyR.data | 1 | ARIMA | Test | 0.5595848 | 106.74348 | 0.7178827 | 71.48606 | 0.7528437 | 0.0173427 |
-| healthyR.data | 2 | LM | Test | 1.3082603 | 198.72985 | 1.6783469 | 190.31210 | 1.4206352 | 0.0871784 |
-| healthyR.data | 3 | EARTH | Test | 0.8879976 | 243.45274 | 1.1391984 | 83.20951 | 1.1136508 | 0.0432330 |
-| healthyR.data | 4 | NNAR | Test | 1.2399537 | 170.54681 | 1.5907174 | 188.19162 | 1.3777339 | 0.0113774 |
-| healthyR | 1 | ARIMA | Test | 0.7401885 | 519.56205 | 0.7035628 | 132.38405 | 0.9769700 | 0.0515694 |
-| healthyR | 2 | LM | Test | 1.2649231 | 1567.50230 | 1.2023326 | 182.51802 | 1.4502409 | 0.0598447 |
-| healthyR | 3 | EARTH | Test | 0.8044605 | 2162.91966 | 0.7646544 | 94.53752 | 1.0477073 | 0.0261756 |
-| healthyR | 4 | NNAR | Test | 0.9334345 | 695.44392 | 0.8872466 | 169.83400 | 1.1590923 | 0.1189030 |
-| healthyR.ts | 1 | ARIMA | Test | 0.7696181 | 283.24262 | 0.7010426 | 137.51365 | 1.0772039 | 0.0011624 |
-| healthyR.ts | 2 | LM | Test | 0.9382158 | 705.29076 | 0.8546177 | 158.79147 | 1.2130479 | 0.0503174 |
-| healthyR.ts | 3 | EARTH | Test | 0.8183698 | 1241.26048 | 0.7454503 | 97.40595 | 1.0940939 | 0.0012715 |
-| healthyR.ts | 4 | NNAR | Test | 0.8429706 | 227.57581 | 0.7678592 | 158.22874 | 1.1217364 | 0.1347918 |
-| healthyverse | 1 | ARIMA | Test | 0.7499827 | 179.12346 | 0.7599662 | 117.45661 | 0.8829320 | 0.0808369 |
-| healthyverse | 2 | LM | Test | 0.9074800 | 250.49802 | 0.9195600 | 121.58754 | 1.0475687 | 0.0001641 |
-| healthyverse | 3 | EARTH | Test | 4.6971179 | 1123.33240 | 4.7596444 | 177.77552 | 5.2064885 | 0.0167254 |
-| healthyverse | 4 | NNAR | Test | 0.7429980 | 186.73098 | 0.7528885 | 119.74863 | 0.8829599 | 0.0704283 |
-| healthyR.ai | 1 | ARIMA | Test | 0.6071864 | 192.77578 | 0.7532096 | 87.58871 | 0.8313499 | 0.0051803 |
-| healthyR.ai | 2 | LM | Test | 0.9720552 | 206.28481 | 1.2058263 | 171.50249 | 1.2125778 | 0.0913426 |
-| healthyR.ai | 3 | EARTH | Test | 0.9346011 | 462.49067 | 1.1593648 | 96.26258 | 1.0773056 | 0.0202019 |
-| healthyR.ai | 4 | NNAR | Test | 0.6480624 | 145.38974 | 0.8039160 | 116.87979 | 0.9219927 | 0.0569518 |
-| TidyDensity | 1 | ARIMA | Test | 0.5039650 | 328.15746 | 0.6943990 | 96.71138 | 0.6164283 | 0.0214522 |
-| TidyDensity | 2 | LM | Test | 0.5988341 | 183.93713 | 0.8251165 | 136.16250 | 0.7523130 | 0.0493051 |
-| TidyDensity | 3 | EARTH | Test | 0.5198574 | 506.66672 | 0.7162968 | 91.69435 | 0.6198649 | 0.0027000 |
-| TidyDensity | 4 | NNAR | Test | 0.5725160 | 122.43207 | 0.7888535 | 120.32087 | 0.7038113 | 0.0058733 |
-| tidyAML | 1 | ARIMA | Test | 0.9916733 | 82.81964 | 1.4938239 | 146.05569 | 1.1128330 | 0.2154179 |
-| tidyAML | 2 | LM | Test | 1.3398640 | 120.39791 | 2.0183269 | 175.17058 | 1.4737397 | 0.0229846 |
-| tidyAML | 3 | EARTH | Test | 0.4888123 | 60.95731 | 0.7363306 | 44.76028 | 0.5889192 | 0.1569844 |
-| tidyAML | 4 | NNAR | Test | 1.4782397 | 135.57450 | 2.2267714 | 195.00253 | 1.5906269 | 0.0315821 |
-| RandomWalker | 1 | ARIMA | Test | 0.4495636 | 259.28232 | 0.8809418 | 126.47803 | 0.5698736 | 0.0000240 |
-| RandomWalker | 2 | LM | Test | 0.3764583 | 174.25156 | 0.7376884 | 122.58860 | 0.4864082 | 0.1172079 |
-| RandomWalker | 3 | EARTH | Test | 0.4378318 | 219.96426 | 0.8579528 | 130.84159 | 0.5457524 | 0.0792126 |
-| RandomWalker | 4 | NNAR | Test | 0.5009662 | 194.55871 | 0.9816678 | 148.54505 | 0.6298433 | 0.0047899 |
+| healthyR.data | 1 | ARIMA | Test | 0.6368731 | 127.80436 | 0.6768007 | 77.71969 | 0.8940617 | 0.0082555 |
+| healthyR.data | 2 | LM | Test | 1.2844359 | 182.42241 | 1.3649613 | 181.66721 | 1.5128982 | 0.0184018 |
+| healthyR.data | 3 | EARTH | Test | 0.9997929 | 269.15801 | 1.0624730 | 91.71234 | 1.2103499 | 0.0343925 |
+| healthyR.data | 4 | NNAR | Test | 1.0817801 | 143.27204 | 1.1496003 | 178.20526 | 1.3250519 | 0.0007812 |
+| healthyR | 1 | ARIMA | Test | 0.8454428 | 835.88693 | 0.6437030 | 129.96724 | 1.2189046 | 0.0018698 |
+| healthyR | 2 | LM | Test | 1.3397313 | 1485.25519 | 1.0200442 | 182.23781 | 1.7104453 | 0.0000909 |
+| healthyR | 3 | EARTH | Test | 1.0359980 | 2747.15572 | 0.7887879 | 105.93093 | 1.3098478 | 0.0500027 |
+| healthyR | 4 | NNAR | Test | 1.0370327 | 751.79887 | 0.7895757 | 165.33351 | 1.4587053 | 0.0048904 |
+| healthyR.ts | 1 | ARIMA | Test | 0.9722203 | 5840.93924 | 0.6417533 | 148.23198 | 1.6596274 | 0.0150413 |
+| healthyR.ts | 2 | LM | Test | 1.1222385 | 66816.66208 | 0.7407789 | 152.04979 | 1.8130724 | 0.0022138 |
+| healthyR.ts | 3 | EARTH | Test | 1.0302428 | 99664.71117 | 0.6800534 | 104.55893 | 1.5417655 | 0.0621274 |
+| healthyR.ts | 4 | NNAR | Test | 1.0676039 | 64046.93082 | 0.7047152 | 148.41839 | 1.7507080 | 0.0024958 |
+| healthyverse | 1 | ARIMA | Test | 0.9311760 | 135.31712 | 0.7129797 | 130.34088 | 1.2010851 | 0.0126035 |
+| healthyverse | 2 | LM | Test | 1.0258546 | 204.11469 | 0.7854729 | 116.55225 | 1.3658543 | 0.0357272 |
+| healthyverse | 3 | EARTH | Test | 1.8596371 | 328.59200 | 1.4238807 | 159.84733 | 2.0426929 | 0.0881317 |
+| healthyverse | 4 | NNAR | Test | 0.9489846 | 169.09645 | 0.7266153 | 128.00168 | 1.2029360 | 0.0180613 |
+| healthyR.ai | 1 | ARIMA | Test | 0.6286850 | 138.31664 | 0.6310388 | 72.42050 | 1.1099866 | 0.0092830 |
+| healthyR.ai | 2 | LM | Test | 1.1556144 | 201.61867 | 1.1599409 | 170.79549 | 1.6325907 | 0.0235068 |
+| healthyR.ai | 3 | EARTH | Test | 1.0606949 | 355.55776 | 1.0646660 | 98.24218 | 1.2418491 | 0.0510809 |
+| healthyR.ai | 4 | NNAR | Test | 0.9166307 | 120.51869 | 0.9200625 | 132.17455 | 1.4389911 | 0.0063675 |
+| TidyDensity | 1 | ARIMA | Test | 0.7069516 | 215.91912 | 0.6172386 | 106.70143 | 1.1769384 | 0.0195956 |
+| TidyDensity | 2 | LM | Test | 0.8168801 | 150.15865 | 0.7132170 | 138.15036 | 1.3940953 | 0.0335938 |
+| TidyDensity | 3 | EARTH | Test | 0.8277099 | 547.52031 | 0.7226725 | 94.57886 | 1.1737264 | 0.0480196 |
+| TidyDensity | 4 | NNAR | Test | 0.7492367 | 210.10176 | 0.6541576 | 127.15291 | 1.2890613 | 0.0086204 |
+| tidyAML | 1 | ARIMA | Test | 0.5617333 | 53.32637 | 0.6781207 | 49.49668 | 0.7653524 | 0.0276155 |
+| tidyAML | 2 | LM | Test | 1.3017443 | 109.70210 | 1.5714571 | 164.97625 | 1.5349219 | 0.0077547 |
+| tidyAML | 3 | EARTH | Test | 0.5742946 | 83.25982 | 0.6932846 | 47.78591 | 0.7417743 | 0.0240426 |
+| tidyAML | 4 | NNAR | Test | 1.4780346 | 128.89542 | 1.7842735 | 168.40106 | 1.7341318 | 0.0068115 |
+| RandomWalker | 1 | ARIMA | Test | 0.4887509 | 386.61465 | 0.8302584 | 127.53532 | 0.6265091 | 0.0116262 |
+| RandomWalker | 2 | LM | Test | 0.4001445 | 205.24479 | 0.6797395 | 124.10443 | 0.5664122 | 0.0442308 |
+| RandomWalker | 3 | EARTH | Test | 0.4710716 | 301.41152 | 0.8002260 | 130.59871 | 0.6067592 | 0.0473390 |
+| RandomWalker | 4 | NNAR | Test | 0.4989891 | 289.85149 | 0.8476505 | 138.00948 | 0.6435348 | 0.0000469 |
 
 ### Plot Models
 
@@ -880,16 +880,16 @@ best_nested_modeltime_tbl %>%
       
 
     # A tibble: 8 × 10
-      package      .model_id .model_desc .type   mae  mape  mase smape  rmse     rsq
-      <fct>            <int> <chr>       <chr> <dbl> <dbl> <dbl> <dbl> <dbl>   <dbl>
-    1 healthyR.da…         1 ARIMA       Test  0.560 107.  0.718  71.5 0.753 0.0173 
-    2 healthyR             1 ARIMA       Test  0.740 520.  0.704 132.  0.977 0.0516 
-    3 healthyR.ts          1 ARIMA       Test  0.770 283.  0.701 138.  1.08  0.00116
-    4 healthyverse         1 ARIMA       Test  0.750 179.  0.760 117.  0.883 0.0808 
-    5 healthyR.ai          1 ARIMA       Test  0.607 193.  0.753  87.6 0.831 0.00518
-    6 TidyDensity          1 ARIMA       Test  0.504 328.  0.694  96.7 0.616 0.0215 
-    7 tidyAML              3 EARTH       Test  0.489  61.0 0.736  44.8 0.589 0.157  
-    8 RandomWalker         2 LM          Test  0.376 174.  0.738 123.  0.486 0.117  
+      package     .model_id .model_desc .type   mae   mape  mase smape  rmse     rsq
+      <fct>           <int> <chr>       <chr> <dbl>  <dbl> <dbl> <dbl> <dbl>   <dbl>
+    1 healthyR.d…         1 ARIMA       Test  0.637 1.28e2 0.677  77.7 0.894 0.00826
+    2 healthyR            1 ARIMA       Test  0.845 8.36e2 0.644 130.  1.22  0.00187
+    3 healthyR.ts         3 EARTH       Test  1.03  9.97e4 0.680 105.  1.54  0.0621 
+    4 healthyver…         1 ARIMA       Test  0.931 1.35e2 0.713 130.  1.20  0.0126 
+    5 healthyR.ai         1 ARIMA       Test  0.629 1.38e2 0.631  72.4 1.11  0.00928
+    6 TidyDensity         3 EARTH       Test  0.828 5.48e2 0.723  94.6 1.17  0.0480 
+    7 tidyAML             3 EARTH       Test  0.574 8.33e1 0.693  47.8 0.742 0.0240 
+    8 RandomWalk…         2 LM          Test  0.400 2.05e2 0.680 124.  0.566 0.0442 
 
 ``` r
 best_nested_modeltime_tbl %>%
@@ -931,14 +931,14 @@ nested_modeltime_refit_tbl
     # A tibble: 8 × 5
       package       .actual_data .future_data .splits           .modeltime_tables 
       <fct>         <list>       <list>       <list>            <list>            
-    1 healthyR.data <tibble>     <tibble>     <split [2164|28]> <mdl_tm_t [1 × 5]>
-    2 healthyR      <tibble>     <tibble>     <split [2158|28]> <mdl_tm_t [1 × 5]>
-    3 healthyR.ts   <tibble>     <tibble>     <split [2094|28]> <mdl_tm_t [1 × 5]>
-    4 healthyverse  <tibble>     <tibble>     <split [1960|28]> <mdl_tm_t [1 × 5]>
-    5 healthyR.ai   <tibble>     <tibble>     <split [1899|28]> <mdl_tm_t [1 × 5]>
-    6 TidyDensity   <tibble>     <tibble>     <split [1752|28]> <mdl_tm_t [1 × 5]>
-    7 tidyAML       <tibble>     <tibble>     <split [1355|28]> <mdl_tm_t [1 × 5]>
-    8 RandomWalker  <tibble>     <tibble>     <split [779|28]>  <mdl_tm_t [1 × 5]>
+    1 healthyR.data <tibble>     <tibble>     <split [2171|28]> <mdl_tm_t [1 × 5]>
+    2 healthyR      <tibble>     <tibble>     <split [2165|28]> <mdl_tm_t [1 × 5]>
+    3 healthyR.ts   <tibble>     <tibble>     <split [2101|28]> <mdl_tm_t [1 × 5]>
+    4 healthyverse  <tibble>     <tibble>     <split [1967|28]> <mdl_tm_t [1 × 5]>
+    5 healthyR.ai   <tibble>     <tibble>     <split [1906|28]> <mdl_tm_t [1 × 5]>
+    6 TidyDensity   <tibble>     <tibble>     <split [1759|28]> <mdl_tm_t [1 × 5]>
+    7 tidyAML       <tibble>     <tibble>     <split [1362|28]> <mdl_tm_t [1 × 5]>
+    8 RandomWalker  <tibble>     <tibble>     <split [786|28]>  <mdl_tm_t [1 × 5]>
 
 ``` r
 nested_modeltime_refit_tbl %>%
